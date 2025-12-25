@@ -1,0 +1,35 @@
+Γû▓ Next.js 16.1.1 (Turbopack)
+- Environments: .env
+
+  Creating an optimized production build ...
+
+> Build error occurred
+Error: Turbopack build failed with 1 errors:
+./src/store/currency.ts:1:1
+Module not found: Can't resolve 'zustand'
+> 1 | import { create } from 'zustand'
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  2 |
+  3 | interface CurrencyState {
+  4 |     currency: 'USD' | 'ARS'
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/store/currency.ts [Client Component Browser]
+    ./src/components/dashboard/CurrencyToggle.tsx [Client Component Browser]
+    ./src/components/dashboard/CurrencyToggle.tsx [Server Component]
+    ./src/app/dashboard/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/store/currency.ts [Client Component SSR]
+    ./src/components/dashboard/CurrencyToggle.tsx [Client Component SSR]
+    ./src/components/dashboard/CurrencyToggle.tsx [Server Component]
+    ./src/app/dashboard/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+    at <unknown> (./src/store/currency.ts:1:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)

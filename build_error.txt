@@ -1,0 +1,245 @@
+Γû▓ Next.js 16.1.1 (Turbopack)
+- Environments: .env
+
+  Creating an optimized production build ...
+
+> Build error occurred
+Error: Turbopack build failed with 13 errors:
+./src/app/dashboard/page.tsx:11:1
+Module not found: Can't resolve '@/components/dashboard/AddAssetForm'
+   9 | import { AssetTable } from "@/components/dashboard/AssetTable";
+  10 | import { CurrencyToggle } from "@/components/dashboard/CurrencyToggle";
+> 11 | import { AddAssetForm } from "@/components/dashboard/AddAssetForm";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  12 | import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+  13 | import { Button } from "@/components/ui/button";
+  14 | import Link from "next/link";
+
+Import map: aliased to relative './src/components/dashboard/AddAssetForm' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./src/app/dashboard/page.tsx:6:1
+Module not found: Can't resolve '@/components/dashboard/AllocationChart'
+  4 | import { getPortfolio } from "@/services/portfolio";
+  5 | import { EmptyState } from "@/components/dashboard/EmptyState";
+> 6 | import { AllocationChart } from "@/components/dashboard/AllocationChart";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  7 | import { RegionChart } from "@/components/dashboard/RegionChart";
+  8 | import { HistoryChart } from "@/components/dashboard/HistoryChart";
+  9 | import { AssetTable } from "@/components/dashboard/AssetTable";
+
+Import map: aliased to relative './src/components/dashboard/AllocationChart' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./src/app/dashboard/page.tsx:9:1
+Module not found: Can't resolve '@/components/dashboard/AssetTable'
+   7 | import { RegionChart } from "@/components/dashboard/RegionChart";
+   8 | import { HistoryChart } from "@/components/dashboard/HistoryChart";
+>  9 | import { AssetTable } from "@/components/dashboard/AssetTable";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  10 | import { CurrencyToggle } from "@/components/dashboard/CurrencyToggle";
+  11 | import { AddAssetForm } from "@/components/dashboard/AddAssetForm";
+  12 | import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+Import map: aliased to relative './src/components/dashboard/AssetTable' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./src/app/dashboard/page.tsx:10:1
+Module not found: Can't resolve '@/components/dashboard/CurrencyToggle'
+   8 | import { HistoryChart } from "@/components/dashboard/HistoryChart";
+   9 | import { AssetTable } from "@/components/dashboard/AssetTable";
+> 10 | import { CurrencyToggle } from "@/components/dashboard/CurrencyToggle";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  11 | import { AddAssetForm } from "@/components/dashboard/AddAssetForm";
+  12 | import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+  13 | import { Button } from "@/components/ui/button";
+
+Import map: aliased to relative './src/components/dashboard/CurrencyToggle' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./src/app/dashboard/loading.tsx:1:1
+Module not found: Can't resolve '@/components/dashboard/DashboardSkeleton'
+> 1 | import { DashboardSkeleton } from "@/components/dashboard/DashboardSkeleton";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  2 |
+  3 | export default function DashboardLoading() {
+  4 |     return <DashboardSkeleton />;
+
+Import map: aliased to relative './src/components/dashboard/DashboardSkeleton' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./src/app/dashboard/page.tsx:5:1
+Module not found: Can't resolve '@/components/dashboard/EmptyState'
+  3 | import { redirect } from "next/navigation";
+  4 | import { getPortfolio } from "@/services/portfolio";
+> 5 | import { EmptyState } from "@/components/dashboard/EmptyState";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  6 | import { AllocationChart } from "@/components/dashboard/AllocationChart";
+  7 | import { RegionChart } from "@/components/dashboard/RegionChart";
+  8 | import { HistoryChart } from "@/components/dashboard/HistoryChart";
+
+Import map: aliased to relative './src/components/dashboard/EmptyState' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./src/app/dashboard/page.tsx:8:1
+Module not found: Can't resolve '@/components/dashboard/HistoryChart'
+   6 | import { AllocationChart } from "@/components/dashboard/AllocationChart";
+   7 | import { RegionChart } from "@/components/dashboard/RegionChart";
+>  8 | import { HistoryChart } from "@/components/dashboard/HistoryChart";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   9 | import { AssetTable } from "@/components/dashboard/AssetTable";
+  10 | import { CurrencyToggle } from "@/components/dashboard/CurrencyToggle";
+  11 | import { AddAssetForm } from "@/components/dashboard/AddAssetForm";
+
+Import map: aliased to relative './src/components/dashboard/HistoryChart' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./src/app/dashboard/page.tsx:7:1
+Module not found: Can't resolve '@/components/dashboard/RegionChart'
+   5 | import { EmptyState } from "@/components/dashboard/EmptyState";
+   6 | import { AllocationChart } from "@/components/dashboard/AllocationChart";
+>  7 | import { RegionChart } from "@/components/dashboard/RegionChart";
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   8 | import { HistoryChart } from "@/components/dashboard/HistoryChart";
+   9 | import { AssetTable } from "@/components/dashboard/AssetTable";
+  10 | import { CurrencyToggle } from "@/components/dashboard/CurrencyToggle";
+
+Import map: aliased to relative './src/components/dashboard/RegionChart' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./src/app/page.tsx:2:1
+Module not found: Can't resolve '@/components/landing/FeaturesSection'
+  1 | import { HeroSection } from "@/components/landing/HeroSection"
+> 2 | import { FeaturesSection } from "@/components/landing/FeaturesSection"
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 | import { SecuritySection } from "@/components/landing/SecuritySection"
+  4 | import { Button } from "@/components/ui/button"
+  5 | import Link from "next/link"
+
+Import map: aliased to relative './src/components/landing/FeaturesSection' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./src/app/page.tsx:1:1
+Module not found: Can't resolve '@/components/landing/HeroSection'
+> 1 | import { HeroSection } from "@/components/landing/HeroSection"
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  2 | import { FeaturesSection } from "@/components/landing/FeaturesSection"
+  3 | import { SecuritySection } from "@/components/landing/SecuritySection"
+  4 | import { Button } from "@/components/ui/button"
+
+Import map: aliased to relative './src/components/landing/HeroSection' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./src/app/page.tsx:3:1
+Module not found: Can't resolve '@/components/landing/SecuritySection'
+  1 | import { HeroSection } from "@/components/landing/HeroSection"
+  2 | import { FeaturesSection } from "@/components/landing/FeaturesSection"
+> 3 | import { SecuritySection } from "@/components/landing/SecuritySection"
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  4 | import { Button } from "@/components/ui/button"
+  5 | import Link from "next/link"
+  6 |
+
+Import map: aliased to relative './src/components/landing/SecuritySection' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./src/app/layout.tsx:4:1
+Module not found: Can't resolve '@/components/providers'
+  2 | import { Inter } from "next/font/google";
+  3 | import "./globals.css";
+> 4 | import { Providers } from "@/components/providers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 |
+  6 | const inter = Inter({ subsets: ["latin"] });
+  7 |
+
+Import map: aliased to relative './src/components/providers' inside of [project]/
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./node_modules/next-auth/providers/email.js:7:19
+Module not found: Can't resolve 'nodemailer'
+   5 | });
+   6 | exports.default = Email;
+>  7 | var _nodemailer = require("nodemailer");
+     |                   ^^^^^^^^^^^^^^^^^^^^^
+   8 | function Email(options) {
+   9 |   return {
+  10 |     id: "email",
+
+
+
+Import traces:
+  App Route:
+    ./node_modules/next-auth/providers/email.js
+    ./src/lib/auth.ts
+    ./src/app/api/auth/[...nextauth]/route.ts
+
+  Server Component:
+    ./node_modules/next-auth/providers/email.js
+    ./src/lib/auth.ts
+    ./src/app/dashboard/page.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+    at <unknown> (./src/app/dashboard/page.tsx:11:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (./src/app/dashboard/page.tsx:6:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (./src/app/dashboard/page.tsx:9:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (./src/app/dashboard/page.tsx:10:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (./src/app/dashboard/loading.tsx:1:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (./src/app/dashboard/page.tsx:5:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (./src/app/dashboard/page.tsx:8:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (./src/app/dashboard/page.tsx:7:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (./src/app/page.tsx:2:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (./src/app/page.tsx:1:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (./src/app/page.tsx:3:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (./src/app/layout.tsx:4:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
