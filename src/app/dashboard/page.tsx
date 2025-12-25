@@ -93,7 +93,7 @@ export default async function DashboardPage(props: { searchParams?: Promise<{ cu
                         <Card>
                             <CardHeader><CardTitle className="text-sm font-medium">Best Performer</CardTitle></CardHeader>
                             <CardContent>
-                                <div className="text-2xl font-bold">{portfolio.assets.sort((a, b) => b.pnlPercentage - a.pnlPercentage)[0]?.ticker || '-'}</div>
+                                <div className="text-2xl font-bold">{[...portfolio.assets].sort((a, b) => b.pnlPercentage - a.pnlPercentage)[0]?.ticker || '-'}</div>
                             </CardContent>
                         </Card>
                     </div>

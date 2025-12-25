@@ -2,35 +2,68 @@
 
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useMemo } from "react";
 
-const data = [
-    { region: "US", value: 65, color: "#8884d8" },
-    { region: "Europe", value: 20, color: "#82ca9d" },
-    { region: "Asia", value: 10, color: "#ffc658" },
-    { region: "Emerging", value: 5, color: "#ff8042" },
-];
+interface Asset {
+    region?: string | null;
+    totalValue: number;
+}
 
-export function RegionChart() {
+interface RegionChartProps {
+    assets: Asset[];
+}
+
+const COLORS = ["#8884d8", "#82ca9d", "#ffc658", "#ff8042", "#0088FE"];
+
+export function RegionChart({ assets }: RegionChartProps) {
+    const data = useMemo(() => {
+        const total = assets.reduce((sum, a) => sum + a.totalValue, 0);
+        if (total === 0) return [];
+
+        const map = new Map<string, number>();
+
+        assets.forEach((asset) => {
+            const key = asset.region || "Global";
+            const current = map.get(key) || 0;
+            map.set(key, current + asset.totalValue);
+        });
+
+        return Array.from(map.entries())
+            .map(([region, value]) => ({
+                region,
+                value: Math.round((value / total) * 100)
+            }))
+            .sort((a, b) => b.value - a.value);
+    }, [assets]);
+
     return (
-        <Card className="col-span-2">
+        <Card className="col-span-full md:col-span-1">
             <CardHeader>
                 <CardTitle>Regional Exposure</CardTitle>
             </CardHeader>
             <CardContent>
                 <div className="h-[300px] w-full">
                     <ResponsiveContainer width="100%" height="100%">
-                        <BarChart data={data} layout="vertical">
-                            <XAxis type="number" hide />
-                            <YAxis dataKey="region" type="category" width={80} />
-                            <Tooltip
-                                formatter={(value: number) => `${value}%`}
-                            />
-                            <Bar dataKey="value" radius={[0, 4, 4, 0]}>
-                                {data.map((entry, index) => (
-                                    <Cell key={`cell-${index}`} fill={entry.color} />
-                                ))}
-                            </Bar>
-                        </BarChart>
+                        {data.length > 0 ? (
+                            <BarChart data={data} layout="vertical" margin={{ left: 10, right: 10 }}>
+                                <XAxis type="number" hide />
+                                <YAxis dataKey="region" type="category" width={80} tick={{ fontSize: 12 }} />
+                                <Tooltip
+                                    cursor={{ fill: 'transparent' }}
+                                    formatter={(value: any) => [`${value}%`, 'Exposure']}
+                                />
+                                <Bar dataKey="value" radius={[0, 4, 4, 0]}>
+                                    {data.map((entry, index) => (
+                                        <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                                    ))}
+                                </Bar>
+                            </BarChart>
+                        ) : (
+                            <div className="flex h-full items-center justify-center text-muted-foreground">
+                                No data
+                            </div>
+                        )}
+
                     </ResponsiveContainer>
                 </div>
             </CardContent>

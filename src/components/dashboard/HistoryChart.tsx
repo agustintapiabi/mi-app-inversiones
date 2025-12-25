@@ -3,18 +3,18 @@
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-const data = [
-    { date: "Jan", value: 10000 },
-    { date: "Feb", value: 12000 },
-    { date: "Mar", value: 11500 },
-    { date: "Apr", value: 15000 },
-    { date: "May", value: 18000 },
-    { date: "Jun", value: 22000 },
-];
+interface HistoryData {
+    date: string;
+    value: number;
+}
 
-export function HistoryChart() {
+interface HistoryChartProps {
+    data: HistoryData[];
+}
+
+export function HistoryChart({ data }: HistoryChartProps) {
     return (
-        <Card className="col-span-4">
+        <Card className="col-span-full lg:col-span-4">
             <CardHeader>
                 <CardTitle>Portfolio History</CardTitle>
             </CardHeader>
@@ -25,10 +25,10 @@ export function HistoryChart() {
                             <CartesianGrid strokeDasharray="3 3" vertical={false} />
                             <XAxis dataKey="date" />
                             <YAxis
-                                tickFormatter={(value) => `$${value / 1000}k`}
+                                tickFormatter={(value) => `$${(value / 1000).toFixed(1)}k`}
                             />
                             <Tooltip
-                                formatter={(value: number) => [`$${value.toLocaleString()}`, "Value"]}
+                                formatter={(value: any) => [`$${value.toLocaleString()}`, "Value"]}
                             />
                             <Line
                                 type="monotone"

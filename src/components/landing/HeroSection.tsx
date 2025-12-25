@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, BarChart2, Shield, Globe } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export function HeroSection() {
     return (

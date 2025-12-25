@@ -1,9 +1,24 @@
-import { PrismaClient, Asset, AssetType } from '@prisma/client';
+import { PrismaClient } from '@prisma/client';
 import { getAssetPrice, getExchangeRates, fetchAssetMetadata } from '@/lib/prices';
 
 const prisma = new PrismaClient(); // In a real app, use a singleton instance
 
-export interface PortfolioAsset extends Asset {
+// Define types locally/explicitly to avoid Prisma Client generation sync issues in IDE
+export type AssetType = 'CRYPTO' | 'STOCK' | 'CEDEAR';
+
+export interface PortfolioAsset {
+    id: string;
+    portfolioId: string;
+    ticker: string;
+    quantity: number;
+    buyPrice: number;
+    type: AssetType;
+    sector: string | null;
+    industry: string | null;
+    region: string | null;
+    createdAt: Date;
+    updatedAt: Date;
+
     currentPrice: number;
     totalValue: number;
     pnl: number;
@@ -47,7 +62,7 @@ export async function getPortfolio(userId: string, currency: 'USD' | 'ARS' = 'US
     const usdToArs = rates.usdCcl || 1000; // Fallback
 
     const enrichedAssets = await Promise.all(
-        portfolio.assets.map(async (asset) => {
+        portfolio.assets.map(async (asset: any) => {
             let rawPrice = await getAssetPrice(asset.ticker, asset.type);
 
             if (rawPrice === null) rawPrice = 0;
@@ -83,6 +98,10 @@ export async function getPortfolio(userId: string, currency: 'USD' | 'ARS' = 'US
 
             return {
                 ...asset,
+                // Ensure explicit type match by casting or just creating object
+                // Asset from prisma has: id, portfolioId, ticker, quantity, buyPrice, type, sector, industry, region, createdAt, updatedAt
+                // We need to cast 'type' to our local AssetType if necessary, but they should match string-wise.
+                type: asset.type as AssetType,
                 currentPrice: priceInTargetCurrency,
                 totalValue,
                 pnl,

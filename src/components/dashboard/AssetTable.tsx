@@ -2,17 +2,26 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-// Placeholder data
-const assets = [
-    { symbol: "AAPL", amount: 10, price: 150.00, value: 1500.00, change: "+2.5%" },
-    { symbol: "BTC", amount: 0.5, price: 45000.00, value: 22500.00, change: "-1.2%" },
-];
+interface Asset {
+    id: string;
+    ticker: string;
+    quantity: number;
+    currentPrice: number;
+    totalValue: number;
+    pnl: number;
+    pnlPercentage: number;
+}
 
-export function AssetTable() {
+interface AssetTableProps {
+    assets: Asset[];
+    currency: string;
+}
+
+export function AssetTable({ assets, currency }: AssetTableProps) {
     return (
-        <Card>
+        <Card className="col-span-full">
             <CardHeader>
-                <CardTitle>Your Assets</CardTitle>
+                <CardTitle>Holdings</CardTitle>
             </CardHeader>
             <CardContent>
                 <div className="relative w-full overflow-auto">
@@ -20,21 +29,31 @@ export function AssetTable() {
                         <thead className="[&_tr]:border-b">
                             <tr className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
                                 <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Symbol</th>
-                                <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Amount</th>
-                                <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Price</th>
-                                <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Value</th>
-                                <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Change</th>
+                                <th className="h-12 px-4 text-right align-middle font-medium text-muted-foreground">Qty</th>
+                                <th className="h-12 px-4 text-right align-middle font-medium text-muted-foreground">Price</th>
+                                <th className="h-12 px-4 text-right align-middle font-medium text-muted-foreground">Value</th>
+                                <th className="h-12 px-4 text-right align-middle font-medium text-muted-foreground">P&L</th>
                             </tr>
                         </thead>
                         <tbody className="[&_tr:last-child]:border-0">
                             {assets.map((asset) => (
-                                <tr key={asset.symbol} className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
-                                    <td className="p-4 align-middle font-medium">{asset.symbol}</td>
-                                    <td className="p-4 align-middle">{asset.amount}</td>
-                                    <td className="p-4 align-middle">${asset.price.toLocaleString()}</td>
-                                    <td className="p-4 align-middle">${asset.value.toLocaleString()}</td>
-                                    <td className={`p-4 align-middle ${asset.change.startsWith('+') ? 'text-green-500' : 'text-red-500'}`}>
-                                        {asset.change}
+                                <tr key={asset.id} className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
+                                    <td className="p-4 align-middle font-medium">{asset.ticker}</td>
+                                    <td className="p-4 align-middle text-right">{asset.quantity}</td>
+                                    <td className="p-4 align-middle text-right">
+                                        {currency === 'USD' ? '$' : 'ARS$'}
+                                        {asset.currentPrice.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                    </td>
+                                    <td className="p-4 align-middle text-right">
+                                        {currency === 'USD' ? '$' : 'ARS$'}
+                                        {asset.totalValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                    </td>
+                                    <td className={`p-4 align-middle text-right ${asset.pnl >= 0 ? 'text-green-500' : 'text-red-500'}`}>
+                                        {asset.pnlPercentage > 0 ? '+' : ''}{asset.pnlPercentage.toFixed(2)}%
+                                        <br />
+                                        <span className="text-xs opacity-70">
+                                            {asset.pnl > 0 ? '+' : ''}{Math.round(asset.pnl)}
+                                        </span>
                                     </td>
                                 </tr>
                             ))}

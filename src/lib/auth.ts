@@ -19,7 +19,7 @@ export const authOptions: NextAuthOptions = {
     callbacks: {
         session: async ({ session, user }) => {
             if (session?.user) {
-                // @ts-ignore
+                // @ts-expect-error: NextAuth types do not include id by default
                 session.user.id = user.id;
             }
             return session;
